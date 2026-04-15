@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: rnn-bus-app
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: BASE_URL
+        sync: false
+      - key: TRIAS_URL
+        sync: false
+      - key: TRIAS_API_KEY
+        sync: false
+      - key: TRIAS_REQUESTOR_REF
+        sync: false
+      - key: GOOGLE_PLACES_API_KEY
+        sync: false
+      - key: APP_NAME
+        value: RNN Bus App

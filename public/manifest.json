@@ -1,0 +1,17 @@
+{
+  "name": "RNN Bus App",
+  "short_name": "RNN Bus",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#1565c0",
+  "description": "Busverbindungen im RNN/VRN suchen und Zielhaltestellenfotos anzeigen.",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

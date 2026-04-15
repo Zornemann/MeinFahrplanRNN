@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1565c0" />
+    <meta name="description" content="RNN-Busverbindungen suchen und Haltestellenfotos anzeigen" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <title>RNN Bus App</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">RNN / VRN</p>
+          <h1 id="appTitle">Busverbindungen finden</h1>
+          <p class="muted">Suche Verbindungen und zeige bei Bedarf ein Foto der Zielhaltestelle.</p>
+        </div>
+        <button id="installBtn" class="secondary hidden">App installieren</button>
+      </header>
+
+      <main class="grid">
+        <section class="card search-card">
+          <h2>Verbindung suchen</h2>
+          <form id="tripForm">
+            <label>
+              Von
+              <input id="fromStop" name="from" placeholder="z. B. Mainz Hauptbahnhof" autocomplete="off" required />
+              <div id="fromSuggestions" class="suggestions"></div>
+            </label>
+            <label>
+              Nach
+              <input id="toStop" name="to" placeholder="z. B. Ingelheim Bahnhof" autocomplete="off" required />
+              <div id="toSuggestions" class="suggestions"></div>
+            </label>
+            <label>
+              Wann
+              <input id="dateTime" name="dateTime" type="datetime-local" />
+            </label>
+            <div class="actions">
+              <button type="submit">Verbindungen laden</button>
+              <button type="button" class="secondary" id="swapBtn">Tauschen</button>
+            </div>
+          </form>
+          <p class="hint">Tipp: Die App nutzt im Backend den VRN/RNN Open Service. Ohne API-Key bleiben die Ergebnisse leer.</p>
+        </section>
+
+        <section class="card side-card">
+          <h2>Nächste Abfahrten</h2>
+          <div class="inline-form">
+            <input id="boardStop" placeholder="Haltestelle für Abfahrten" />
+            <button id="boardBtn" class="secondary">Laden</button>
+          </div>
+          <div id="boardResults" class="stack"></div>
+        </section>
+
+        <section class="card results-card">
+          <div class="section-head">
+            <h2>Gefundene Verbindungen</h2>
+            <span id="statusBadge" class="badge">bereit</span>
+          </div>
+          <div id="tripResults" class="stack empty-state">
+            Suche nach einer Verbindung, um Ergebnisse zu sehen.
+          </div>
+        </section>
+
+        <section class="card photo-card">
+          <div class="section-head">
+            <h2>Zielhaltestelle</h2>
+            <span class="badge">Foto optional</span>
+          </div>
+          <div id="photoPanel" class="photo-panel empty-state">
+            Wähle eine Verbindung aus, dann laden wir wenn möglich ein Haltestellenfoto.
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="tripTemplate">
+      <article class="trip-item">
+        <div class="trip-top">
+          <div>
+            <strong class="trip-time"></strong>
+            <div class="muted trip-route"></div>
+          </div>
+          <div class="trip-meta"></div>
+        </div>
+        <div class="legs stack small"></div>
+        <button class="secondary small show-photo-btn">Ausstieg ansehen</button>
+      </article>
+    </template>
+
+    <template id="departureTemplate">
+      <article class="departure-item">
+        <strong class="dep-line"></strong>
+        <div class="muted dep-destination"></div>
+        <div class="dep-time"></div>
+      </article>
+    </template>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
